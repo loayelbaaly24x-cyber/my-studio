@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Palette, Pencil } from "lucide-react";
 import { EntityDrawer } from "@/components/forms/entity-drawer";
 import { ButtonLink, Button } from "@/components/ui/button";
-import { WORKSPACE_LABELS } from "@/lib/constants";
 import type { Workspace } from "@/lib/types";
 import { usePrefs } from "@/components/prefs/prefs-provider";
 
@@ -18,7 +17,7 @@ export function WorkspaceSettings({ workspaces, timeZone }: { workspaces: Worksp
           <li key={w.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
             <div className="min-w-0 flex-1">
               <p className="text-[13px] text-ink">
-                {w.name} <span className="text-faint">· {WORKSPACE_LABELS[w.kind]}</span>
+                {w.name} <span className="text-faint">· {t(w.kind === "qatfa" ? "Brand workspace" : "Personal workspace")}</span>
               </p>
               <p className="truncate text-[12px] text-faint">{w.description || "No description"}</p>
             </div>
@@ -29,7 +28,7 @@ export function WorkspaceSettings({ workspaces, timeZone }: { workspaces: Worksp
               </ButtonLink>
             )}
             <Button size="sm" onClick={() => setEditing(w)}>
-              <Pencil className="size-3.5" /> {t("Edit")}
+              <Pencil className="size-3.5" /> {t("Rename / edit")}
             </Button>
           </li>
         ))}
@@ -43,7 +42,7 @@ export function WorkspaceSettings({ workspaces, timeZone }: { workspaces: Worksp
         workspace={editing?.kind ?? "personal_brand"}
         timeZone={timeZone}
         allowDelete={false}
-        title={editing ? `Edit ${WORKSPACE_LABELS[editing.kind]} workspace` : undefined}
+        title={editing ? t("Edit workspace") : undefined}
       />
     </>
   );

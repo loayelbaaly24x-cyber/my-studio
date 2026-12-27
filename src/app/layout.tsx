@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: { default: "MY STUDIO", template: "%s · MY STUDIO" },
   description: "Personal Brand and QATFA, managed in one studio.",
   robots: { index: false, follow: false },
+  appleWebApp: { capable: true, title: "MY STUDIO", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

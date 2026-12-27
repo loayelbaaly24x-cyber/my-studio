@@ -10,8 +10,9 @@ import { CommandPalette, openSearch } from "@/components/search/command-palette"
 import { Sidebar } from "./sidebar";
 import type { ShellUser } from "./user-menu";
 import { usePrefs } from "@/components/prefs/prefs-provider";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
-export function AppShell({ user, children }: { user: ShellUser; children: ReactNode }) {
+export function AppShell({ user, unread = 0, children }: { user: ShellUser; unread?: number; children: ReactNode }) {
   const { t } = usePrefs();
   const [mode, setMode] = useLocalPreference<"expanded" | "collapsed">("studio-sidebar", "expanded");
   const collapsed = mode === "collapsed";
@@ -45,7 +46,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
         className="fixed inset-y-0 start-0 z-30 hidden w-[var(--sidebar-w)] border-e border-line-soft transition-[width] duration-200 ease-[var(--ease-out-soft)] lg:block"
         aria-label={t("Sidebar")}
       >
-        <Sidebar user={user} collapsed={collapsed} onToggleCollapsed={toggle} variant="desktop" />
+        <Sidebar user={user} collapsed={collapsed} onToggleCollapsed={toggle} variant="desktop" unread={unread} />
       </aside>
 
       {/* Mobile / tablet top bar */}
@@ -60,10 +61,11 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
           <Menu className="size-4" strokeWidth={1.7} />
         </button>
         <span className="text-[12px] font-semibold tracking-[0.22em] text-ink">{t("MY STUDIO")}</span>
+        <NotificationBell initialUnread={unread} className="ms-auto" />
         <button
           type="button"
           onClick={openSearch}
-          className="ms-auto grid size-9 place-items-center rounded-lg border border-line bg-card text-muted transition-colors hover:text-ink"
+          className="grid size-9 place-items-center rounded-lg border border-line bg-card text-muted transition-colors hover:text-ink"
           aria-label={t("Search")}
         >
           <Search className="size-4" strokeWidth={1.7} />

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
+export function Card({ className, children, id }: { className?: string; children: ReactNode; id?: string }) {
   return (
     <section
+      id={id}
       className={cn("rounded-xl border border-line bg-card shadow-[var(--shadow-card)]", className)}
     >
       {children}

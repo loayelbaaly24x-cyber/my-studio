@@ -101,3 +101,15 @@ Design notes:
 2. Run the migrations on it (`supabase db push`), create your user in the Supabase dashboard, keep sign-ups off.
 3. Private GitHub repository, then import it in Vercel with the two environment variables.
 4. Smoke test on the live URL with the e2e script (against a test user), then start using it with empty data.
+
+
+## 2026-12-27 — Workspace names + notifications
+
+- **Rename workspaces** in Settings → Workspaces. A custom name replaces "Personal Brand" / "QATFA" everywhere (sidebar, switcher, page eyebrows, tags) in both languages (`makeT(lang, names)` in `src/lib/i18n/core.ts`).
+- **Notifications** (migration `20261227000800_notifications.sql`):
+  - `notifications` (in-app list, deduplicated per item/date) and `push_subscriptions` tables, RLS: owner-only; clients cannot insert notifications.
+  - `generate_notifications()` builds reminders: 8 AM summary, publishing today, tomorrow's shoots / client shoots / client deliveries / editing deadlines / tasks / production deliveries / launches (from 7 PM), overdue tasks and client deliveries (once), calendar events within 75 min.
+  - `dispatch_push()` posts each new reminder with pg_net to `/api/push` (Bearer `PUSH_SECRET`), which sends Web Push with VAPID. Dead endpoints (404/410) are removed via `drop_push_subscription` (secret-checked).
+  - pg_cron job `studio-notifications` runs both every 15 minutes. `private.settings` holds `site_url` and `push_secret` (not exposed by the API).
+  - Bell in the sidebar / mobile header (`refresh_my_notifications()` keeps it current even without cron). Settings → Notifications turns push on per device; PWA manifest + service worker (`public/sw.js`).
+- Tested: RLS 17/17 plus notification access checks, full 68/68, deals 20/20, prefs 28/28, push chain DB → pg_net → /api/push → encrypted VAPID request → 410 cleanup against a local endpoint. Real delivery to a phone could not be tested from the sandbox.

@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/data/session";
 import { getI18n } from "@/lib/i18n/server";
 import { PrefsProvider } from "@/components/prefs/prefs-provider";
 import { initials } from "@/lib/format";
+import { createClient } from "@/lib/supabase/server";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,12 +16,15 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 }
 
 async function Shell({ children }: { children: React.ReactNode }) {
-  const [session, { lang }] = await Promise.all([requireSession(), getI18n()]);
+  const [session, { lang, names }] = await Promise.all([requireSession(), getI18n()]);
+  const db = await createClient();
+  const { data: unread } = await db.rpc("refresh_my_notifications");
   const name = session.profile?.full_name?.trim() || session.email.split("@")[0] || "Studio owner";
 
   return (
-    <PrefsProvider lang={lang}>
+    <PrefsProvider lang={lang} names={names}>
     <AppShell
+      unread={unread ?? 0}
       user={{
         name,
         email: session.email,

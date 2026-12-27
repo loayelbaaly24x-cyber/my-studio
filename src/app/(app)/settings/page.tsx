@@ -4,6 +4,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireSession } from "@/lib/data/session";
 import { WorkspaceSettings } from "@/components/settings/workspace-settings";
+import { NotificationSettings } from "@/components/notifications/notification-settings";
 import { ProfileForm } from "./profile-form";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -38,9 +39,16 @@ export default async function SettingsPage() {
           <Card>
             <CardHeader
               title={t("Workspaces")}
-              description={t("Two separate workspaces. Their data never mixes.")}
+              description={t("Two separate workspaces. Their data never mixes. A new name shows everywhere: sidebar, pages and dashboard.")}
             />
             <WorkspaceSettings workspaces={workspaces} timeZone={p?.timezone ?? "Africa/Cairo"} />
+          </Card>
+          <Card id="notifications" className="scroll-mt-20">
+            <CardHeader
+              title={t("Notifications")}
+              description={t("Reminders on your phone, plus the bell inside the studio.")}
+            />
+            <NotificationSettings />
           </Card>
         </div>
         <Card className="self-start">

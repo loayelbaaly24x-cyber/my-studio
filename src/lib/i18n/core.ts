@@ -13,8 +13,27 @@ function fill(text: string, vars?: Vars) {
 }
 
 /** English text is the key; Arabic falls back to English when a phrase is missing. */
-export function makeT(lang: Lang): T {
-  return (text, vars) => fill(lang === "ar" ? (AR[text] ?? AR[text.charAt(0).toUpperCase() + text.slice(1)] ?? text) : text, vars);
+/** Custom workspace names chosen in Settings, keyed by the default English label. */
+export type WorkspaceNames = Partial<Record<"Personal Brand" | "QATFA", string>>;
+
+/** Only names the owner actually changed override the built-in label (and its translation). */
+export function workspaceNames(list: { kind: string; name: string }[] | null | undefined): WorkspaceNames {
+  const out: WorkspaceNames = {};
+  for (const w of list ?? []) {
+    const name = w.name?.trim();
+    if (!name) continue;
+    if (w.kind === "personal_brand" && name !== "Personal Brand") out["Personal Brand"] = name;
+    if (w.kind === "qatfa" && name !== "QATFA") out.QATFA = name;
+  }
+  return out;
+}
+
+export function makeT(lang: Lang, names: WorkspaceNames = {}): T {
+  return (text, vars) => {
+    const custom = names[text as keyof WorkspaceNames];
+    if (custom) return custom;
+    return fill(lang === "ar" ? (AR[text] ?? AR[text.charAt(0).toUpperCase() + text.slice(1)] ?? text) : text, vars);
+  };
 }
 
 export function parseLang(v: string | undefined | null): Lang {

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
 import type { Database } from "./database.types";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+const PUBLIC_PATHS = ["/login", "/auth", "/api/push", "/sw.js", "/manifest.webmanifest"];
 
 /** Refreshes the auth session cookie and keeps signed-out visitors on /login. */
 export async function updateSession(request: NextRequest) {

@@ -11,6 +11,7 @@ import { isActive, PRIMARY_NAV, SETTINGS_NAV, type NavItem } from "./nav-config"
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { UserMenu, type ShellUser } from "./user-menu";
 import { usePrefs } from "@/components/prefs/prefs-provider";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 interface SidebarProps {
   user: ShellUser;
@@ -18,9 +19,10 @@ interface SidebarProps {
   onToggleCollapsed?: () => void;
   onNavigate?: () => void;
   variant: "desktop" | "drawer";
+  unread?: number;
 }
 
-export function Sidebar({ user, collapsed, onToggleCollapsed, onNavigate, variant }: SidebarProps) {
+export function Sidebar({ user, collapsed, onToggleCollapsed, onNavigate, variant, unread = 0 }: SidebarProps) {
   const { t } = usePrefs();
   const pathname = usePathname();
 
@@ -52,11 +54,12 @@ export function Sidebar({ user, collapsed, onToggleCollapsed, onNavigate, varian
             </span>
           )}
         </Link>
+        {variant === "desktop" && !collapsed && <NotificationBell initialUnread={unread} className="ms-auto size-7 border-transparent bg-transparent" />}
         {variant === "desktop" && !collapsed && (
           <button
             type="button"
             onClick={onToggleCollapsed}
-            className="ms-auto grid size-7 place-items-center rounded-md text-faint transition-colors hover:bg-raised hover:text-ink"
+            className="ms-1 grid size-7 place-items-center rounded-md text-faint transition-colors hover:bg-raised hover:text-ink"
             aria-label={t("Collapse sidebar")}
             title={t("Collapse sidebar")}
           >

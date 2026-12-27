@@ -283,6 +283,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notifications": {
+                  Row: {
+                    "body": string | null,"created_at": string,"id": string,"kind": string,"pushed_at": string | null,"read_at": string | null,"ref_key": string,"title": string,"url": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"created_at"?: string,"id"?: string,"kind": string,"pushed_at"?: string | null,"read_at"?: string | null,"ref_key": string,"title": string,"url"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "body"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"pushed_at"?: string | null,"read_at"?: string | null,"ref_key"?: string,"title"?: string,"url"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"portfolio_items": {
                   Row: {
                     "category": Database["public"]['Enums']["portfolio_category"],"client_name": string | null,"created_at": string,"created_by": string | null,"description": string | null,"external_links": (string)[],"id": string,"is_featured": boolean,"shoot_date": string | null,"tags": (string)[],"title": string,"updated_at": string,"workspace_id": string
@@ -359,6 +373,20 @@ isOneToOne: false
                   }
                   Update: {
                     "avatar_path"?: string | null,"created_at"?: string,"default_currency"?: string,"display_title"?: string | null,"full_name"?: string | null,"id"?: string,"timezone"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"id": string,"p256dh": string,"user_agent": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"p256dh": string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"p256dh"?: string,"user_agent"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -463,6 +491,18 @@ isOneToOne: false
                            },
 "can_write_workspace":
 { Args: { "ws": string }; Returns: boolean
+                           },
+"dispatch_push":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"drop_push_subscription":
+{ Args: { "p_endpoint": string,"p_secret": string }; Returns: undefined
+                           },
+"generate_notifications":
+{ Args: { "p_user"?: string }; Returns: number
+                           },
+"refresh_my_notifications":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "storage_workspace_id":
 { Args: { "object_name": string }; Returns: string

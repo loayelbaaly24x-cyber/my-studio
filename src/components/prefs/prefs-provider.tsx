@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { LANG_COOKIE, THEME_COOKIE, makeFormat, makeT, type Format, type Lang, type T, type Theme } from "@/lib/i18n/core";
+import { LANG_COOKIE, THEME_COOKIE, makeFormat, makeT, type Format, type Lang, type T, type Theme, type WorkspaceNames } from "@/lib/i18n/core";
 
 interface Prefs {
   lang: Lang;
@@ -27,7 +27,7 @@ function subscribeTheme(cb: () => void) {
 }
 const readTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
-export function PrefsProvider({ lang: initial, children }: { lang: Lang; children: ReactNode }) {
+export function PrefsProvider({ lang: initial, names, children }: { lang: Lang; names?: WorkspaceNames; children: ReactNode }) {
   const router = useRouter();
   const [lang, setLangState] = useState<Lang>(initial);
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "dark" as Theme);
@@ -49,7 +49,7 @@ export function PrefsProvider({ lang: initial, children }: { lang: Lang; childre
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f6f5f2" : "#101114");
   }, []);
 
-  const value = useMemo(() => ({ lang, t: makeT(lang), f: makeFormat(lang), setLang, theme, setTheme }), [lang, setLang, theme, setTheme]);
+  const value = useMemo(() => ({ lang, t: makeT(lang, names), f: makeFormat(lang), setLang, theme, setTheme }), [lang, names, setLang, theme, setTheme]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
