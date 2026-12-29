@@ -6,12 +6,13 @@ import { requireSession } from "@/lib/data/session";
 import { WorkspaceSettings } from "@/components/settings/workspace-settings";
 import { NotificationSettings } from "@/components/notifications/notification-settings";
 import { ProfileForm } from "./profile-form";
+import { LabelsForm } from "./labels-form";
 import { getI18n } from "@/lib/i18n/server";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
-  const { t } = await getI18n();
+  const { t, names } = await getI18n();
   const session = await requireSession();
   const p = session.profile;
   const workspaces = [session.workspaces.personal_brand, session.workspaces.qatfa].filter(
@@ -42,6 +43,13 @@ export default async function SettingsPage() {
               description={t("Two separate workspaces. Their data never mixes. A new name shows everywhere: sidebar, pages and dashboard.")}
             />
             <WorkspaceSettings workspaces={workspaces} timeZone={p?.timezone ?? "Africa/Cairo"} />
+          </Card>
+          <Card id="names" className="scroll-mt-20">
+            <CardHeader
+              title={t("Names")}
+              description={t("Rename the studio, the two workspaces and any section in the sidebar.")}
+            />
+            <LabelsForm current={names} />
           </Card>
           <Card id="notifications" className="scroll-mt-20">
             <CardHeader

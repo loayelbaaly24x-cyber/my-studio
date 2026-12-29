@@ -13,12 +13,31 @@ function fill(text: string, vars?: Vars) {
 }
 
 /** English text is the key; Arabic falls back to English when a phrase is missing. */
-/** Custom workspace names chosen in Settings, keyed by the default English label. */
-export type WorkspaceNames = Partial<Record<"Personal Brand" | "QATFA", string>>;
+/** Custom names chosen in Settings, keyed by the built-in English label. */
+export type WorkspaceNames = Record<string, string>;
+
+/** Labels the owner can rename in Settings → Names (grouped for the form). */
+export const CUSTOM_LABEL_GROUPS: { title: string; keys: string[] }[] = [
+  { title: "Studio", keys: ["MY STUDIO", "Personal Brand", "QATFA"] },
+  { title: "Main sections", keys: ["Dashboard", "Calendar", "Tasks", "Assets", "Settings"] },
+  { title: "Personal Brand sections", keys: ["Overview", "Content", "Scripts", "Production", "Model Portfolio", "Clients & collabs", "Analytics"] },
+  { title: "QATFA sections", keys: ["Brand Identity", "Products", "Marketing", "Finance"] },
+];
+export const CUSTOM_LABEL_KEYS = new Set(CUSTOM_LABEL_GROUPS.flatMap((g) => g.keys));
 
 /** Only names the owner actually changed override the built-in label (and its translation). */
-export function workspaceNames(list: { kind: string; name: string }[] | null | undefined): WorkspaceNames {
+export function workspaceNames(
+  list: { kind: string; name: string }[] | null | undefined,
+  labels?: unknown,
+): WorkspaceNames {
   const out: WorkspaceNames = {};
+  if (labels && typeof labels === "object" && !Array.isArray(labels)) {
+    for (const [k, v] of Object.entries(labels as Record<string, unknown>)) {
+      if (CUSTOM_LABEL_KEYS.has(k) && k !== "Personal Brand" && k !== "QATFA" && typeof v === "string" && v.trim()) {
+        out[k] = v.trim().slice(0, 40);
+      }
+    }
+  }
   for (const w of list ?? []) {
     const name = w.name?.trim();
     if (!name) continue;
@@ -30,7 +49,7 @@ export function workspaceNames(list: { kind: string; name: string }[] | null | u
 
 export function makeT(lang: Lang, names: WorkspaceNames = {}): T {
   return (text, vars) => {
-    const custom = names[text as keyof WorkspaceNames];
+    const custom = Object.hasOwn(names, text) ? names[text] : undefined;
     if (custom) return custom;
     return fill(lang === "ar" ? (AR[text] ?? AR[text.charAt(0).toUpperCase() + text.slice(1)] ?? text) : text, vars);
   };

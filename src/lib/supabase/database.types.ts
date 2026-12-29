@@ -365,14 +365,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"default_currency": string,"display_title": string | null,"full_name": string | null,"id": string,"timezone": string,"updated_at": string
+                    "avatar_path": string | null,"created_at": string,"default_currency": string,"display_title": string | null,"full_name": string | null,"id": string,"timezone": string,"ui_labels": NonNullable<Json>,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"default_currency"?: string,"display_title"?: string | null,"full_name"?: string | null,"id": string,"timezone"?: string,"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"default_currency"?: string,"display_title"?: string | null,"full_name"?: string | null,"id": string,"timezone"?: string,"ui_labels"?: NonNullable<Json>,"updated_at"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"default_currency"?: string,"display_title"?: string | null,"full_name"?: string | null,"id"?: string,"timezone"?: string,"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"default_currency"?: string,"display_title"?: string | null,"full_name"?: string | null,"id"?: string,"timezone"?: string,"ui_labels"?: NonNullable<Json>,"updated_at"?: string
                   }
                   Relationships: [
                     
